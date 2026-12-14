@@ -6,13 +6,724 @@
 <main><header><small id="index"></small><strong id="name"></strong></header><button id="restart" hidden>Начать заново</button><dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">Начать заново?</h2><p>Текущий маршрут будет сброшен. Ты начнёшь снова с первой комнаты.</p><footer><button id="restart-cancel" autofocus>Отмена</button><button id="restart-yes">Начать заново</button></footer></dialog><div id="cross"></div><div id="prompt"></div><div id="sub" role="status"></div><div id="touch"><span><button data-key="a" aria-label="Влево">◀</button> <button data-key="w" aria-label="Вперёд">▲</button> <button data-key="s" aria-label="Назад">▼</button> <button data-key="d" aria-label="Вправо">▶</button></span><button id="use">Дверь</button></div><section id="gate"><article><small>СЛУЖБА НЕОБРАТИМЫХ РЕШЕНИЙ</small><h1>Обратного хода нет</h1><p id="help">Двери могут оказаться сбоку, за спиной или этажом выше. Подойди к двери и нажми E. Сделанный выбор нельзя отменить.</p><p>WASD — ходить. Мышь или стрелки ← → — смотреть. На телефоне повернись свайпом. Esc освобождает курсор для кнопки «Начать заново». Реплики рассказчика только текстом.</p><button id="start" disabled>Загрузка…</button></article></section></main>
 <script id="rooms" type="application/json">
 {
- "start":{"name":"Приёмная","wall":"#82948c","prop":"tv","line":"Две двери. Отдел навигации просил сообщить, что они не обязаны стоять рядом.","doors":[["ДА","yes","да","west",2,0],["НЕТ","no","нет","east",-2.8,0]]},
- "yes":{"name":"Отдел согласий","wall":"#667d70","prop":"carpet","line":"Ты сказал «да» до того, как услышал вопрос. Очень удобно. Для меня.","route":"up","doors":[["КРАСНЫЙ КОВЁР","yes_red","красный ковёр","north",-3.4,0],["СТЕНА НАВЕРХУ","yes_wall","верхняя дверь","east",-2.7,2.16]]},
- "no":{"name":"Отдел возражений","wall":"#707981","prop":"eyes","line":"На твоём месте я бы оглянулся. Но твоё место уже занято твоим решением.","route":"down","doors":[["ПРОЙТИ ПОД ВЗГЛЯДОМ","no_eye","взгляд","south",-3.4,0],["ОТКЛЮЧИТЬ ЭФИР","no_tv","выключенный телевизор","east",-2.7,-1.55]]},
- "yes_red":{"name":"Красный ковёр","wall":"#9d7a69","prop":"carpet","line":"Красная дорожка. Жаль, что с другой стороны никого не предупредили."},
- "yes_wall":{"name":"Стена с должностью","wall":"#71858c","prop":"moving","line":"Да, стена движется. Она подала заявление гораздо раньше тебя."},
- "no_eye":{"name":"Апелляционная глазница","wall":"#786e88","prop":"eyes","line":"Стены пришли посмотреть, как ты будешь объяснять свой выбор."},
- "no_tv":{"name":"Эфир без сигнала","wall":"#807554","prop":"tv","line":"Телевизор ты выключил. Видишь, почему он был не главной проблемой?"}
+  "start": {
+    "name": "Приёмная",
+    "wall": "#82948c",
+    "prop": "tv",
+    "line": "Две двери. Отдел навигации просил сообщить, что они не обязаны стоять рядом.",
+    "doors": [
+      [
+        "ДА",
+        "yes",
+        "да",
+        "west",
+        2,
+        0
+      ],
+      [
+        "НЕТ",
+        "no",
+        "нет",
+        "east",
+        -2.8,
+        0
+      ]
+    ]
+  },
+  "yes": {
+    "name": "Отдел согласий",
+    "wall": "#667d70",
+    "prop": "carpet",
+    "line": "Ты сказал «да» до того, как услышал вопрос. Очень удобно. Для меня.",
+    "route": "up",
+    "doors": [
+      [
+        "КРАСНЫЙ КОВЁР",
+        "yes_red",
+        "красный ковёр",
+        "north",
+        -3.4,
+        0
+      ],
+      [
+        "СТЕНА НАВЕРХУ",
+        "yes_wall",
+        "верхняя дверь",
+        "east",
+        -2.7,
+        2.16
+      ]
+    ]
+  },
+  "no": {
+    "name": "Отдел возражений",
+    "wall": "#707981",
+    "prop": "eyes",
+    "line": "На твоём месте я бы оглянулся. Но твоё место уже занято твоим решением.",
+    "route": "down",
+    "doors": [
+      [
+        "ПРОЙТИ ПОД ВЗГЛЯДОМ",
+        "no_eye",
+        "взгляд",
+        "south",
+        -3.4,
+        0
+      ],
+      [
+        "ОТКЛЮЧИТЬ ЭФИР",
+        "no_tv",
+        "выключенный телевизор",
+        "east",
+        -2.7,
+        -1.55
+      ]
+    ]
+  },
+  "yes_red": {
+    "name": "Красный ковёр",
+    "wall": "#997669",
+    "prop": "carpet",
+    "line": "Красная дорожка настоящая. Почётный гость, судя по всему, нет. Можешь выйти к зрителям или остаться за кулисами.",
+    "style": {
+      "floor": "#3a2625",
+      "ceil": "#473337",
+      "trim": "#a2744c",
+      "pattern": "aisle",
+      "lights": [
+        [
+          -2,
+          -1,
+          "#ffc993"
+        ],
+        [
+          3,
+          2,
+          "#c97f75"
+        ]
+      ],
+      "solid": [
+        [
+          -3,
+          0,
+          1.5,
+          5.4,
+          0.54,
+          "#643e42"
+        ],
+        [
+          3.9,
+          -0.4,
+          1.5,
+          2.6,
+          2.4,
+          "#543036"
+        ]
+      ],
+      "decor": "curtains"
+    },
+    "doors": [
+      [
+        "К ЗРИТЕЛЯМ",
+        "audience",
+        "к зрителям",
+        "north",
+        0.6,
+        0
+      ],
+      [
+        "ЗА КУЛИСЫ",
+        "wings",
+        "за кулисы",
+        "east",
+        2.7,
+        0
+      ]
+    ]
+  },
+  "yes_wall": {
+    "name": "Стена с должностью",
+    "wall": "#667d83",
+    "prop": "moving",
+    "line": "Стена отрабатывает смену и на твоё мнение не реагирует. Можно пройти мимо турникета. Можно первым написать жалобу на турникет.",
+    "style": {
+      "floor": "#41515a",
+      "ceil": "#384952",
+      "trim": "#90a29c",
+      "pattern": "tracks",
+      "lights": [
+        [
+          -3,
+          -2,
+          "#a6c5d6"
+        ],
+        [
+          3,
+          2,
+          "#dbc29d"
+        ]
+      ],
+      "solid": [
+        [
+          0.5,
+          1.05,
+          4,
+          0.25,
+          1.14,
+          "#314c55"
+        ],
+        [
+          -3.7,
+          -0.95,
+          1.1,
+          3,
+          0.86,
+          "#576d73"
+        ]
+      ],
+      "decor": "ducts"
+    },
+    "doors": [
+      [
+        "ТУРНИКЕТ",
+        "turnstile",
+        "турникет",
+        "west",
+        -3.6,
+        0
+      ],
+      [
+        "ЖАЛОБА",
+        "complaint",
+        "жалоба",
+        "north",
+        3.2,
+        0
+      ]
+    ]
+  },
+  "no_eye": {
+    "name": "Апелляционная глазница",
+    "wall": "#786f8e",
+    "prop": "eyes",
+    "line": "Слева можно занять место свидетеля, справа — отказаться давать показания. За формулировку «я просто смотрю» здесь дают стул.",
+    "style": {
+      "floor": "#3e3a51",
+      "ceil": "#38334e",
+      "trim": "#ada2be",
+      "pattern": "rings",
+      "lights": [
+        [
+          0,
+          -2.5,
+          "#c4afef"
+        ],
+        [
+          3,
+          3,
+          "#a5bbc8"
+        ]
+      ],
+      "solid": [
+        [
+          -2.8,
+          0,
+          2.1,
+          1.2,
+          0.74,
+          "#635a75"
+        ],
+        [
+          2.8,
+          0,
+          2.1,
+          1.2,
+          0.74,
+          "#635a75"
+        ]
+      ],
+      "decor": "arches"
+    },
+    "doors": [
+      [
+        "СВИДЕТЕЛЬ",
+        "witness",
+        "свидетель",
+        "west",
+        -2.9,
+        0
+      ],
+      [
+        "НЕ ВИДЕЛ",
+        "occlusion",
+        "не видел",
+        "south",
+        3.6,
+        0
+      ]
+    ]
+  },
+  "no_tv": {
+    "name": "Эфир без сигнала",
+    "wall": "#777450",
+    "prop": "tv",
+    "line": "Ты выключил телевизор. Тем не менее у нас два канала: тишина и повтор. Телевизор с этим юридически не связан.",
+    "style": {
+      "floor": "#414339",
+      "ceil": "#343c36",
+      "trim": "#a59b6b",
+      "pattern": "tracks",
+      "lights": [
+        [
+          -3,
+          -2,
+          "#c0cf98"
+        ],
+        [
+          2,
+          2,
+          "#e0bd78"
+        ]
+      ],
+      "solid": [
+        [
+          2.3,
+          -0.3,
+          1.1,
+          4,
+          0.84,
+          "#4e532d"
+        ]
+      ],
+      "decor": "ducts"
+    },
+    "doors": [
+      [
+        "ТИШИНА",
+        "dead_air",
+        "тишина",
+        "north",
+        3.1,
+        0
+      ],
+      [
+        "ПОВТОР",
+        "rerun",
+        "повтор",
+        "south",
+        -4,
+        0
+      ]
+    ]
+  },
+  "audience": {
+    "name": "Пустой зрительный зал",
+    "wall": "#574550",
+    "prop": "carpet",
+    "line": "Все аплодируют. Если слышишь тишину, значит, акустика передаёт настроение без потерь.",
+    "style": {
+      "floor": "#342633",
+      "ceil": "#302338",
+      "trim": "#bf9477",
+      "pattern": "aisle",
+      "lights": [
+        [
+          0,
+          -2.5,
+          "#f2caaa"
+        ],
+        [
+          -3,
+          2,
+          "#937dcb"
+        ]
+      ],
+      "solid": [
+        [
+          -3.1,
+          -1.3,
+          2.4,
+          0.62,
+          0.73,
+          "#73415b"
+        ],
+        [
+          3.1,
+          -1.3,
+          2.4,
+          0.62,
+          0.73,
+          "#73415b"
+        ],
+        [
+          -3.1,
+          1.1,
+          2.4,
+          0.62,
+          0.73,
+          "#73415b"
+        ],
+        [
+          3.1,
+          1.1,
+          2.4,
+          0.62,
+          0.73,
+          "#73415b"
+        ],
+        [
+          -3.1,
+          3,
+          2.4,
+          0.62,
+          0.73,
+          "#73415b"
+        ],
+        [
+          3.1,
+          3,
+          2.4,
+          0.62,
+          0.73,
+          "#73415b"
+        ]
+      ],
+      "decor": "curtains"
+    }
+  },
+  "wings": {
+    "name": "Цех декораций",
+    "wall": "#757871",
+    "prop": "moving",
+    "line": "Здесь делают стены, которые выглядят важнее того, что за ними. Эту технологию потом переняли люди.",
+    "style": {
+      "floor": "#424941",
+      "ceil": "#364237",
+      "trim": "#bb946e",
+      "pattern": "checker",
+      "lights": [
+        [
+          4,
+          -2,
+          "#bedaa9"
+        ],
+        [
+          -2,
+          3,
+          "#dba485"
+        ]
+      ],
+      "solid": [
+        [
+          3.42,
+          0,
+          2.9,
+          0.3,
+          2.9,
+          "#514f3e"
+        ],
+        [
+          -2.8,
+          1.6,
+          0.36,
+          2.65,
+          2.25,
+          "#5b6d5b"
+        ],
+        [
+          -4,
+          3.4,
+          1,
+          0.8,
+          0.76,
+          "#9e7145"
+        ]
+      ],
+      "decor": "frames"
+    }
+  },
+  "turnstile": {
+    "name": "Ведомственный проход",
+    "wall": "#526e70",
+    "prop": "eyes",
+    "line": "Считыватель распознал в тебе препятствие. Не переживай. До тебя он называл препятствием пол.",
+    "style": {
+      "floor": "#3d5450",
+      "ceil": "#324b4c",
+      "trim": "#afd8ba",
+      "pattern": "tracks",
+      "lights": [
+        [
+          0,
+          -2,
+          "#a2edc0"
+        ],
+        [
+          4,
+          2,
+          "#7ba9bb"
+        ]
+      ],
+      "solid": [
+        [
+          -2.45,
+          0.55,
+          3.4,
+          0.16,
+          1.32,
+          "#567d74"
+        ],
+        [
+          2.45,
+          -0.85,
+          3.4,
+          0.16,
+          1.32,
+          "#567d74"
+        ],
+        [
+          -0.6,
+          -2.8,
+          0.22,
+          1.3,
+          1.43,
+          "#3a6960"
+        ]
+      ],
+      "decor": "gates"
+    }
+  },
+  "complaint": {
+    "name": "Архив непринятых жалоб",
+    "wall": "#887860",
+    "prop": "carpet",
+    "line": "Жалобы расставлены по важности. Верхние полки пусты по соображениям безопасности.",
+    "style": {
+      "floor": "#514735",
+      "ceil": "#3b332e",
+      "trim": "#b58c55",
+      "pattern": "checker",
+      "lights": [
+        [
+          1,
+          -2.5,
+          "#eca966"
+        ],
+        [
+          -3,
+          2.5,
+          "#c5a281"
+        ]
+      ],
+      "solid": [
+        [
+          -3.1,
+          0.5,
+          0.65,
+          5.4,
+          2.8,
+          "#735139"
+        ],
+        [
+          3.2,
+          -0.6,
+          0.65,
+          5.4,
+          2.8,
+          "#735139"
+        ],
+        [
+          4.9,
+          2.8,
+          1,
+          2,
+          1.02,
+          "#745739"
+        ]
+      ],
+      "decor": "shelves"
+    }
+  },
+  "witness": {
+    "name": "Кабина свидетеля",
+    "wall": "#66778f",
+    "prop": "eyes",
+    "line": "Не волнуйся, твоё имя мы не запишем. Напишем «человек, который добровольно сюда вошёл».",
+    "style": {
+      "floor": "#405062",
+      "ceil": "#344257",
+      "trim": "#a6bbca",
+      "pattern": "rings",
+      "lights": [
+        [
+          0,
+          -2,
+          "#cae5f1"
+        ],
+        [
+          3,
+          3,
+          "#9894cc"
+        ]
+      ],
+      "solid": [
+        [
+          1.8,
+          0,
+          1.4,
+          2.8,
+          1.08,
+          "#577685"
+        ],
+        [
+          -2.5,
+          -1.2,
+          0.25,
+          2.8,
+          2.25,
+          "#3d596c"
+        ]
+      ],
+      "decor": "arches"
+    }
+  },
+  "occlusion": {
+    "name": "Комната с закрытыми глазами",
+    "wall": "#5d5369",
+    "prop": "moving",
+    "line": "Если ничего не видишь, можешь сделать вид, что здесь ничего нет. Стена уже пробовала, ей не помогло.",
+    "style": {
+      "floor": "#44364f",
+      "ceil": "#352843",
+      "trim": "#b493c2",
+      "pattern": "rings",
+      "lights": [
+        [
+          -3,
+          2,
+          "#b688cb"
+        ],
+        [
+          3,
+          -1,
+          "#cca69b"
+        ]
+      ],
+      "solid": [
+        [
+          2.65,
+          0.22,
+          0.25,
+          3.6,
+          2.8,
+          "#5a466b"
+        ],
+        [
+          -3.65,
+          1.4,
+          1.45,
+          0.28,
+          2.25,
+          "#5b4b66"
+        ]
+      ],
+      "decor": "frames"
+    }
+  },
+  "dead_air": {
+    "name": "Аппаратная тишины",
+    "wall": "#6f857a",
+    "prop": "tv",
+    "line": "Прекрасно. Тишина абсолютная. Даже табличка «НЕ ШУМЕТЬ» теперь выглядит слегка самодовольной.",
+    "style": {
+      "floor": "#324b43",
+      "ceil": "#294039",
+      "trim": "#91b2a2",
+      "pattern": "tracks",
+      "lights": [
+        [
+          0,
+          -2.6,
+          "#a9e5cf"
+        ],
+        [
+          3,
+          2.2,
+          "#8bc1ba"
+        ]
+      ],
+      "solid": [
+        [
+          3,
+          -1.7,
+          2.8,
+          0.64,
+          1.15,
+          "#3c6258"
+        ],
+        [
+          3,
+          0.9,
+          2.8,
+          0.64,
+          1.15,
+          "#3c6258"
+        ],
+        [
+          -3.5,
+          3.2,
+          1.5,
+          0.6,
+          1.15,
+          "#3c6258"
+        ]
+      ],
+      "decor": "ducts"
+    }
+  },
+  "rerun": {
+    "name": "Монтажная повтора",
+    "wall": "#967953",
+    "prop": "tv",
+    "line": "Этот кадр уже был. Разница в том, что теперь у него есть комната и расходы на освещение.",
+    "style": {
+      "floor": "#4e3b30",
+      "ceil": "#422f2b",
+      "trim": "#ce9b61",
+      "pattern": "checker",
+      "lights": [
+        [
+          3,
+          -2.5,
+          "#f1b673"
+        ],
+        [
+          -3,
+          3,
+          "#baa272"
+        ]
+      ],
+      "solid": [
+        [
+          2.75,
+          -2.1,
+          1.2,
+          3.9,
+          1.12,
+          "#745535"
+        ],
+        [
+          -3.8,
+          0.85,
+          1.3,
+          2.9,
+          1.12,
+          "#745535"
+        ]
+      ],
+      "decor": "shelves"
+    }
+  }
 }
 </script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
@@ -73,13 +784,30 @@ function tex(label,wide=512){
  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t
 }
 function light(x,y,z,hex,k){const l=new T.PointLight(hex,k,13,1.75);l.position.set(x,y,z);world.add(l)}
-function floorRect(x1,x2,z1,z2,y=0,color='#585b53'){if(x2>x1&&z2>z1)box(x2-x1,.18,z2-z1,(x1+x2)/2,y-.09,(z1+z2)/2,color)}
+function floorRect(x1,x2,z1,z2,y=0,color=room.style?.floor||'#585b53'){if(x2>x1&&z2>z1)box(x2-x1,.18,z2-z1,(x1+x2)/2,y-.09,(z1+z2)/2,color)}
 function landing(r){return r==='up'?2.16:r==='down'?-1.55:0}
 function level(x,z){if(!room.route||x<.5||z< -4.1||z> -1.3)return 0;return landing(room.route)*clamp((x-.5)/4.45,0,1);}
 function ground(){
  if(room.route==='down'){floorRect(-6,6,-5,-4.1);floorRect(-6,6,-1.3,5);floorRect(-6,.5,-4.1,-1.3);}else floorRect(-6,6,-5,5);
  if(room.route){const end=landing(room.route), length=4.45, a=box(Math.hypot(end,length),.14,2.8,2.725,end/2-.075,-2.7,'#776954');a.rotation.z=Math.atan2(end,length);floorRect(4.95,6,-4.1,-1.3,end,'#776954');
  for(const z of [-4.1,-1.3]){const beam=box(Math.hypot(end,length),.065,.06,2.725,end/2+.83,z,brass);beam.rotation.z=a.rotation.z;box(1.1,.065,.06,5.46,end+.83,z,brass);for(const x of [.55,1.7,2.8,3.9,4.92,5.9])box(.05,.89,.05,x,level(x,z===-4.1?-4.09:-1.31)+.42,z,metal);}}
+}
+function furnish(style){
+ const {trim,pattern,lights,solid,decor}=style;
+ const stripe=(w,d,x,z)=>box(w,.008,d,x,.008,z,trim);
+ if(pattern==='aisle'){for(const x of [-1.45,1.45])stripe(.045,9.4,x,0);for(const z of [-4,-2,0,2,4]){stripe(.55,.045,-2,z);stripe(.55,.045,2,z)}}
+ if(pattern==='tracks'){for(const z of [-3.3,-2.1,1.7,3.9])stripe(11,.048,0,z);for(const x of [-4.8,-2.4,2.4,4.8])stripe(.05,1.2,x,2.9)}
+ if(pattern==='checker'){for(let x=-5;x<=5;x+=2)for(let z=-4;z<=4;z+=2){stripe(.34,.14,x,z);stripe(.14,.34,x,z)}}
+ if(pattern==='rings'){for(const a of [.95,2.05,3.34]){stripe(2*a,.035,0,a);stripe(2*a,.035,0,-a);stripe(.035,2*a,a,0);stripe(.035,2*a,-a,0)}}
+ for(const [x,z,w,d,h,c] of solid){
+   box(w,h,d,x,h/2,z,c);box(w+.08,.045,d+.08,x,h-.04,z,trim);bump.push([x,z,w/2+.19,d/2+.19]);
+   if(decor==='shelves')for(const y of [.28,.92,1.5,2.08].filter(y=>y<h-.15)){box(w+.085,.044,d+.08,x,y,z,trim);for(let k=-1;k<=1;k++)box(w*.72,.23,.13,x,y+.134,z+k*d*.29,'#ab977c')}
+ }
+ if(decor==='curtains'){for(const z of [-4.18,-3.96,-3.74,-3.52,3.52,3.74,3.96,4.18])for(const x of [-5.73,5.73])box(.25,4.4,.15,x,2.2,z,'#644256');box(9.8,.12,.19,0,5.16,-3.95,trim)}
+ if(decor==='ducts'){for(const x of [-4.2,4.2]){box(.45,.30,8.7,x,5.32,0,trim);for(const z of [-3,-1.5,0,1.5,3])box(.56,.39,.06,x,5.29,z,metal)}}
+ if(decor==='arches'||decor==='gates'){for(const z of [-3.72,1.7]){for(const x of [-4.5,4.5])box(.17,4.8,.2,x,2.4,z,trim);box(9.12,.16,.23,0,4.66,z,trim)}}
+ if(decor==='frames'){for(const x of [-4.7,0,4.7]){box(.085,4.4,.085,x,2.2,-4.69,trim);box(1.9,.085,.085,x,4.34,-4.69,trim)}}
+ for(const [x,z,hue] of lights){box(1.42,.055,.20,x,5.41,z,{color:hue,emissive:hue,emissiveIntensity:.9});light(x,4.65,z,hue,64)}
 }
 function buildDoor(spec){
  const [label,next,tag,side,o,h]=spec,g=new T.Group();let x,z;
@@ -99,10 +827,10 @@ function deco(kind){
 function dispose(){world.traverse(o=>{o.geometry?.dispose();if(o.material){o.material.map?.dispose();if(o.material.emissiveMap!==o.material.map)o.material.emissiveMap?.dispose();o.material.dispose()}});world.clear()}
 function load(){
  dispose();active=[];motion=[];bump=[];noise=null;selected=null;room=rooms[id];p.set(0,height,2.4);yaw=0;pitch=0;
- ground();box(12.45,.22,10.4,0,5.6,0,'#56635d');
+ ground();box(12.45,.22,10.4,0,5.6,0,room.style?.ceil||'#56635d');
  box(12.4,7.6,.20,0,1.77,-5,room.wall);box(12.4,7.6,.20,0,1.77,5,room.wall);box(.20,7.6,10,6,1.77,0,room.wall);box(.20,7.6,10,-6,1.77,0,room.wall);
  for(const x of [-4,0,4]){box(.09,5.5,.10,x,2.75,-4.86,'#546058');box(.09,5.5,.10,x,2.75,4.86,'#546058')}
- for(const z of [-3.6,2.2]){box(2.5,.06,.27,-1,5.42,z,{color:'#d7e6dd',emissive:'#95d2c4',emissiveIntensity:1.1});light(-1,4.85,z,'#dfebdb',58)}
+ if(room.style)furnish(room.style);else for(const z of [-3.6,2.2]){box(2.5,.06,.27,-1,5.42,z,{color:'#d7e6dd',emissive:'#95d2c4',emissiveIntensity:1.1});light(-1,4.85,z,'#dfebdb',58)}
  for(const d of room.doors||[])buildDoor(d);deco(room.prop);
  $('index').textContent='ДЕЛО № '+String(track.length+1).padStart(3,'0');$('name').textContent=room.name;
  $('sub').textContent=room.line+(track.length>1?' В деле всё ещё записано твоё первое решение: «'+track[0]+'».':'')+(!room.doors?.length?' Продолжение этой ветки ещё строится.':'');$('prompt').textContent='';
