@@ -2,8 +2,8 @@
 <html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Обратного хода нет</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#1b2423;color:#f5eee1;font:16px system-ui;overflow:hidden}canvas,.stage{position:fixed;inset:0;display:block;width:100vw;height:100dvh;touch-action:none}header{position:fixed;inset:0 0 auto;padding:17px 23px;background:linear-gradient(#111918c9,transparent);pointer-events:none}small{display:block;letter-spacing:.17em;font-size:11px;color:#e7ca92;margin-bottom:5px}#sub{position:fixed;left:50%;bottom:8%;transform:translateX(-50%);width:max-content;max-width:min(90vw,720px);background:#111918ef;border-left:3px solid #e3a957;padding:12px 16px;pointer-events:none}#cross{position:fixed;top:50%;left:50%;width:5px;height:5px;transform:translate(-50%,-50%);border-radius:50%;background:#f8efd8;pointer-events:none}#prompt{position:fixed;top:55%;left:50%;transform:translateX(-50%);padding:7px 12px;background:#111918e8;text-align:center;pointer-events:none}#prompt:empty{display:none}#gate{position:fixed;inset:0;display:grid;place-items:center;background:#11191899;padding:24px}#gate[hidden]{display:none}article{background:#1a2423;border:1px solid #a48960;padding:30px;width:min(510px,100%)}h1{font:clamp(2.4rem,7vw,4rem)/.96 Georgia,serif;margin:.25em 0}p{line-height:1.5;color:#e0d6c5}button{padding:.65em .9em;font:inherit;background:#283432;color:#f5eee1;border:1px solid #a48960;border-radius:4px}button:hover{background:#524833}#touch{display:none;position:fixed;left:9px;right:9px;bottom:9px;justify-content:space-between;pointer-events:none}#touch button{pointer-events:auto;touch-action:none;min-width:42px;min-height:44px}@media(pointer:coarse){#touch{display:flex}#sub{bottom:72px}header{padding:11px}}
-#restart{position:fixed;top:13px;right:14px;z-index:2;cursor:pointer}#restart[hidden]{display:none}dialog{border:1px solid #a48960;background:#1a2423;color:#f5eee1;width:min(420px,90vw);padding:23px}dialog::backdrop{background:#090f0ee0}dialog p{margin-top:0}dialog footer{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}</style>
-<main><header><small id="index"></small><strong id="name"></strong></header><button id="restart" hidden>Начать заново</button><dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">Начать заново?</h2><p>Текущий маршрут будет сброшен. Ты начнёшь снова с первой комнаты.</p><footer><button id="restart-cancel" autofocus>Отмена</button><button id="restart-yes">Начать заново</button></footer></dialog><div id="cross"></div><div id="prompt"></div><div id="sub" role="status"></div><div id="touch"><span><button data-key="a" aria-label="Влево">◀</button> <button data-key="w" aria-label="Вперёд">▲</button> <button data-key="s" aria-label="Назад">▼</button> <button data-key="d" aria-label="Вправо">▶</button></span><button id="use">Дверь</button></div><section id="gate"><article><small>СЛУЖБА НЕОБРАТИМЫХ РЕШЕНИЙ</small><h1>Обратного хода нет</h1><p id="help">Двери могут оказаться сбоку, за спиной или этажом выше. Подойди к двери и нажми E. Сделанный выбор нельзя отменить.</p><p>WASD — ходить. Мышь или стрелки ← → — смотреть. На телефоне повернись свайпом. Esc освобождает курсор для кнопки «Начать заново». Реплики рассказчика только текстом.</p><button id="start" disabled>Загрузка…</button></article></section></main>
+main,button,canvas,.stage{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}button{-webkit-tap-highlight-color:transparent;touch-action:manipulation}#touch{visibility:hidden;align-items:flex-end;z-index:1;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}body.playing.touch-input #touch{display:flex;visibility:visible}#stick{pointer-events:auto;touch-action:none;position:relative;width:110px;height:110px;border:1px solid #d8bc7aa8;border-radius:50%;background:#172421bd}#stick::before{content:'';position:absolute;inset:12px;border:1px dashed #d8bc7a60;border-radius:50%}#nub{position:absolute;inset:50% auto auto 50%;width:43px;height:43px;border-radius:50%;border:1px solid #edd4a0;background:#6c5f43;transform:translate(calc(-50% + var(--jx,0px)),calc(-50% + var(--jy,0px)));pointer-events:none}#use{min-width:80px;min-height:56px;font-weight:bold}#use:not(:disabled){background:#6b5537}#use:disabled{opacity:.55}body.touch-input #sub{bottom:calc(141px + env(safe-area-inset-bottom));font-size:14px}body.touch-input header{padding-right:148px}@media(orientation:landscape) and (max-height:490px){body.touch-input #sub{bottom:calc(20px + env(safe-area-inset-bottom));max-width:calc(100vw - 260px)}#stick{width:90px;height:90px}#gate{overflow:auto}#gate article{padding:14px}#gate h1{font-size:2rem}#gate p{margin:6px 0}}#restart{position:fixed;top:13px;right:14px;z-index:2;cursor:pointer}#restart[hidden]{display:none}dialog{border:1px solid #a48960;background:#1a2423;color:#f5eee1;width:min(420px,90vw);padding:23px}dialog::backdrop{background:#090f0ee0}dialog p{margin-top:0}dialog footer{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}</style>
+<main><header><small id="index"></small><strong id="name"></strong></header><button id="restart" hidden>Начать заново</button><dialog id="restart-dialog" aria-labelledby="restart-title"><h2 id="restart-title">Начать заново?</h2><p>Текущий маршрут будет сброшен. Ты начнёшь снова с первой комнаты.</p><footer><button id="restart-cancel" autofocus>Отмена</button><button id="restart-yes">Начать заново</button></footer></dialog><div id="cross"></div><div id="prompt"></div><div id="sub" role="status"></div><div id="touch"><div id="stick" aria-label="Джойстик движения"><span id="nub"></span></div><button id="use" type="button" disabled>Дверь</button></div><section id="gate"><article><small>СЛУЖБА НЕОБРАТИМЫХ РЕШЕНИЙ</small><h1>Обратного хода нет</h1><p id="help">Двери могут оказаться сбоку, за спиной или этажом выше. Подойди к двери и нажми E. Сделанный выбор нельзя отменить.</p><p>WASD — ходить. Мышь или стрелки ← → — смотреть. На телефоне: левый джойстик двигает, свайп по комнате поворачивает, «Дверь» открывает проход. Esc освобождает курсор для кнопки «Начать заново». Реплики рассказчика только текстом.</p><button id="start" disabled>Загрузка…</button></article></section></main>
 <script id="rooms" type="application/json">
 {
 "start": {"name":"Приёмная","wall":"#82948c","prop":"tv","line":"Две двери. Отдел навигации просил сообщить, что они не обязаны стоять рядом.","doors":[["ДА","yes","да","west",2,0],["НЕТ","no","нет","east",-2.8,0]]},
@@ -298,38 +298,53 @@ function load(){
 function use(){if(!ready||!selected||$('restart-dialog').open)return;const {next,tag}=selected;if(!Object.hasOwn(rooms,next))return;id=next;track.push(tag);try{localStorage.setItem(storeKey,JSON.stringify({id,trail:track}))}catch{}load()}
 function tryMove(dx,dz){const x=clamp(p.x+dx,-5.68,5.68),z=clamp(p.z+dz,-4.68,4.68);if(Math.abs(level(x,z)-level(p.x,p.z))>.13)return;if(bump.some(([a,b,w,h])=>Math.abs(x-a)<w&&Math.abs(z-b)<h))return;if(motion.some(({t,m})=>t==='wall'&&Math.abs(x-m.position.x)<1.74&&Math.abs(z-m.position.z)<.32))return;p.x=x;p.z=z}
 function resize(){renderer.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}resize();window.addEventListener('resize',resize);load();
-const canvas=renderer.domElement, focus=()=>{if(matchMedia('(pointer:fine)').matches)try{const r=canvas.requestPointerLock?.();r?.catch?.(()=>{})}catch{}};
+const canvas=renderer.domElement;
+let touchMode=matchMedia('(pointer:coarse)').matches;
+const setTouchMode=()=>{touchMode=true;document.body.classList.add('touch-input')};
+if(touchMode)setTouchMode();
+const focus=()=>{if(!touchMode&&matchMedia('(pointer:fine)').matches)try{const r=canvas.requestPointerLock?.();r?.catch?.(()=>{})}catch{}};
 $('start').disabled=false;$('start').textContent=id==='start'?'Войти':'Продолжить';
-$('start').onclick=()=>{ready=true;$('gate').hidden=true;$('restart').hidden=false;focus()};$('use').onclick=use;
+$('start').onclick=()=>{ready=true;$('gate').hidden=true;$('restart').hidden=false;document.body.classList.add('playing');focus()};$('use').onclick=use;
 const restartDialog=$('restart-dialog');
-$('restart').onclick=()=>{k.clear();if(document.pointerLockElement===canvas)document.exitPointerLock();restartDialog.showModal();};
+$('restart').onclick=()=>{k.clear();clearTouch();if(document.pointerLockElement===canvas)document.exitPointerLock();restartDialog.showModal();};
 $('restart-cancel').onclick=()=>restartDialog.close();
 function restartRun(){
   try{localStorage.removeItem(storeKey)}catch{}
-  id='start';track=[];k.clear();load();
+  id='start';track=[];k.clear();clearTouch();load();
   restartDialog.close();
 }
 $('restart-yes').onclick=restartRun;
-let drag=false,lastX=0,lastY=0;
+let lookId=null,lastX=0,lastY=0,moveId=null,jx=0,jy=0;
 function look(dx,dy){yaw-=dx*.0026;pitch=clamp(pitch-dy*.0026,-1.18,1.18)}
-canvas.addEventListener('pointerdown',e=>{if(!ready)return;if(e.pointerType==='mouse'){if(selected)use();else focus()}else{canvas.setPointerCapture(e.pointerId);drag=true;lastX=e.clientX;lastY=e.clientY}});
-canvas.addEventListener('pointermove',e=>{if(drag){look(2*(e.clientX-lastX),2*(e.clientY-lastY));lastX=e.clientX;lastY=e.clientY}});for(const n of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(n,()=>{drag=false});
+const stick=$('stick'),doorButton=$('use');
+const endEvents=['pointerup','pointercancel','lostpointercapture'];
+function resetStick(){moveId=null;jx=jy=0;stick.style.removeProperty('--jx');stick.style.removeProperty('--jy')}
+function clearTouch(){lookId=null;resetStick()}
+for(const el of [document.querySelector('main'),canvas])el.addEventListener('contextmenu',e=>{if(touchMode)e.preventDefault()});
+canvas.addEventListener('pointerdown',e=>{if(!ready||restartDialog.open)return;if(e.pointerType==='mouse'){if(selected)use();else focus();return}if(lookId!==null)return;setTouchMode();e.preventDefault();lookId=e.pointerId;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(lookId)});
+canvas.addEventListener('pointermove',e=>{if(e.pointerId!==lookId)return;look(2*(e.clientX-lastX),2*(e.clientY-lastY));lastX=e.clientX;lastY=e.clientY});
+for(const n of endEvents)canvas.addEventListener(n,e=>{if(e.pointerId===lookId)lookId=null});
+function updateStick(e){const b=stick.getBoundingClientRect(),radius=b.width*.33;let x=(e.clientX-b.left-b.width/2)/radius,y=(e.clientY-b.top-b.height/2)/radius;const scale=Math.max(1,Math.hypot(x,y));jx=x/scale;jy=y/scale;stick.style.setProperty('--jx',jx*radius+'px');stick.style.setProperty('--jy',jy*radius+'px')}
+stick.addEventListener('pointerdown',e=>{if(!ready||restartDialog.open||moveId!==null)return;e.preventDefault();moveId=e.pointerId;stick.setPointerCapture(moveId);updateStick(e)});
+stick.addEventListener('pointermove',e=>{if(e.pointerId===moveId)updateStick(e)});
+for(const n of endEvents)stick.addEventListener(n,e=>{if(e.pointerId===moveId)resetStick()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){k.clear();clearTouch()}});
 window.addEventListener('mousemove',e=>{if(document.pointerLockElement===canvas)look(e.movementX,e.movementY)});
 const keymap={KeyW:'w',KeyA:'a',KeyS:'s',KeyD:'d',KeyE:'e',ArrowLeft:'left',ArrowRight:'right',ArrowUp:'w',ArrowDown:'s'};
-window.addEventListener('keydown',e=>{const a=keymap[e.code];if(!a||!ready||restartDialog.open)return;e.preventDefault();k.add(a);if(a==='e'&&!e.repeat)use()});window.addEventListener('keyup',e=>k.delete(keymap[e.code]));window.addEventListener('blur',()=>k.clear());
-document.querySelectorAll('[data-key]').forEach(b=>{b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);k.add(b.dataset.key)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>k.delete(b.dataset.key)});
+window.addEventListener('keydown',e=>{const a=keymap[e.code];if(!a||!ready||restartDialog.open)return;e.preventDefault();k.add(a);if(a==='e'&&!e.repeat)use()});window.addEventListener('keyup',e=>k.delete(keymap[e.code]));window.addEventListener('blur',()=>{k.clear();clearTouch()});
 let prev=0;
 function loop(ms){
  const dt=Math.min(.1,(ms-prev)/1000||0);prev=ms;time+=dt;
  if(ready&&!restartDialog.open){yaw+=(Number(k.has('left'))-Number(k.has('right')))*dt*1.83;
- const v=Number(k.has('w'))-Number(k.has('s')),u=Number(k.has('d'))-Number(k.has('a'));
- if(u||v){const speed=2.9*dt/Math.hypot(u,v),dx=(u*Math.cos(yaw)-v*Math.sin(yaw))*speed,dz=(-u*Math.sin(yaw)-v*Math.cos(yaw))*speed;const steps=Math.max(1,Math.ceil(dt/.022));for(let i=0;i<steps;i++){tryMove(dx/steps,0);tryMove(0,dz/steps)}}
+ const v=Number(k.has('w'))-Number(k.has('s'))-jy,u=Number(k.has('d'))-Number(k.has('a'))+jx;
+ if(Math.hypot(u,v)>.12){const speed=2.9*dt/Math.max(1,Math.hypot(u,v)),dx=(u*Math.cos(yaw)-v*Math.sin(yaw))*speed,dz=(-u*Math.sin(yaw)-v*Math.cos(yaw))*speed;const steps=Math.max(1,Math.ceil(dt/.022));for(let i=0;i<steps;i++){tryMove(dx/steps,0);tryMove(0,dz/steps)}}
  }
  p.y=height+level(p.x,p.z);camera.position.copy(p);camera.rotation.set(pitch,yaw,0,'YXZ');
  selected=null;let best=.54;const forward=new T.Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
  for(const d of active){const toward=new T.Vector3(d.x-p.x,0,d.z-p.z);const dist=toward.length(),f=dist?forward.dot(toward.normalize()):0;if(dist<1.55&&f>best&&Math.abs(p.y-height-d.h)<.54){best=f;selected=d}d.beacon.material.emissiveIntensity=1.35}
  if(selected)selected.beacon.material.emissiveIntensity=3;
- $('prompt').textContent=selected?'E · '+selected.label:'';
+ $('prompt').textContent=selected?(touchMode?'':'E · ')+selected.label:'';
+ doorButton.disabled=!selected||!ready;
  for(const q of motion){if(q.t==='eye'){q.pupil.position.x=clamp((p.x-q.eye.position.x)*.038,-.13,.13);q.pupil.position.y=clamp((p.y-q.eye.position.y)*.04,-.08,.08)}else{const x=Math.sin(time*.85)*2.25;if(Math.abs(p.z-q.m.position.z)>.45||Math.abs(p.x-x)>1.82)q.m.position.x=x;}}
  if(noise&&time>noise.at){noise.at=time+.075;const g=noise.ctx;g.fillStyle='#23352d';g.fillRect(0,0,96,64);for(let i=0;i<115;i++){const v=Math.floor(70+Math.random()*135);g.fillStyle='rgb('+v+','+(v+10)+','+v+')';g.fillRect(Math.random()*96,Math.random()*64,Math.random()*7,1)}noise.nt.needsUpdate=true}
  renderer.render(scene,camera);requestAnimationFrame(loop)
